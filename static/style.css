@@ -1,0 +1,89 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #3e2723, #795548, #d7ccc8);
+    min-height: 100vh;
+    padding: 40px 15px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    background: #fffaf3;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    text-align: center;
+}
+
+h1 {
+    color: #4e342e;
+    margin-bottom: 12px;
+    font-size: 32px;
+}
+
+.subtitle {
+    color: #795548;
+    margin-bottom: 30px;
+    font-size: 17px;
+}
+
+#coffee-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.coffee-card {
+    background: #ffffff;
+    border: 2px solid #d7ccc8;
+    border-radius: 14px;
+    padding: 25px 15px;
+    transition: transform 0.2s;
+}
+
+.coffee-card:hover {
+    transform: translateY(-5px);
+}
+
+.coffee-card.leader {
+    border: 3px solid #d69e36;
+    background: #fff3d6;
+}
+
+.coffee-card h2 {
+    color: #5d4037;
+    margin-bottom: 15px;
+}
+
+.coffee-card p {
+    color: #6d4c41;
+    font-size: 18px;
+    margin-bottom: 18px;
+    font-weight: bold;
+}
+
+button {
+    background: #6d4c41;
+    color: white;
+    border: none;
+    padding: 11px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #3e2723;
+}
+
+#message {
+    margin-top: 22px;
+    color: #2e7d32;
+    font-weight: bold;
+}

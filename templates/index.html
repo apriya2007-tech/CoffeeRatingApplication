@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Rating Application</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>☕ Coffee Rating Application</h1>
+        <p class="subtitle">Vote for your favourite coffee!</p>
+
+        <div id="coffee-list">
+            Loading coffees...
+        </div>
+
+        <p id="message"></p>
+    </div>
+
+    <script>
+        const coffeeList = document.getElementById("coffee-list");
+        const message = document.getElementById("message");
+
+        async function loadCoffees() {
+            try {
+                const response = await fetch("/items");
+                if (!response.ok) {
+                    throw new Error("Could not load coffees");
+                }
+
+                const items = await response.json();
+                coffeeList.innerHTML = "";
+
+                const leaderVotes = items.length
+                    ? Math.max(...items.map(item => item.votes))
+                    : -1;
+
+                items.forEach(item => {
+                    const card = document.createElement("div");
+                    card.className = "coffee-card";
+
+                    if (item.votes === leaderVotes && leaderVotes > 0) {
+                        card.classList.add("leader");
+                    }
+
+                    const name = document.createElement("h2");
+                    name.textContent = item.name;
+
+                    const count = document.createElement("p");
+                    count.textContent = `Votes: ${item.votes}`;
+
+                    const button = document.createElement("button");
+                    button.textContent = "Vote ☕";
+                    button.addEventListener("click", () => voteCoffee(item.id));
+
+                    card.append(name, count, button);
+                    coffeeList.appendChild(card);
+                });
+            } catch (error) {
+                message.textContent = error.message;
+            }
+        }
+
+        async function voteCoffee(id) {
+            try {
+                const response = await fetch(`/items/${id}/vote`, {
+                    method: "POST"
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    message.textContent = result.error;
+                    return;
+                }
+
+                message.textContent = "Your vote has been counted!";
+                await loadCoffees();
+            } catch (error) {
+                message.textContent = "Something went wrong. Please try again.";
+            }
+        }
+
+        loadCoffees();
+    </script>
+
+</body>
+</html>
