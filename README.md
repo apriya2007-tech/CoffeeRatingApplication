@@ -57,7 +57,6 @@ py app.py
 ```text
 http://127.0.0.1:5000
 ```
-
 ## Database
 SQLite is used to store coffee names and vote counts. Votes remain saved even after restarting the server.
 
