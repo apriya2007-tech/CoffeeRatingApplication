@@ -62,7 +62,7 @@ SQLite is used to store coffee names and vote counts. Votes remain saved even af
 ## API Endpoints
 
 - `GET /items` - Displays all coffee items.
-- `POST /items/&lt;id&gt;/vote` - Adds one vote to a coffee item.
+- `POST /items/<id>/vote` - Adds one vote to a coffee item.
 
 ## Screenshot
 
